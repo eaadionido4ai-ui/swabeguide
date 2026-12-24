@@ -1,0 +1,81 @@
+{
+  "id": "/swabeguide/",
+  "name": "SWABE Guide",
+  "short_name": "SWABE Guide",
+  "description": "SWABE Guide: Solid Waste Management Actions for a Better Environment. Tatlong kuwento, isang segregation game, at gabay sa bawat uri ng basura. Puwedeng laruin kahit walang internet.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffdf4",
+  "theme_color": "#10322a",
+  "lang": "fil",
+  "dir": "ltr",
+  "categories": [
+    "education",
+    "games",
+    "kids"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/phone-cover.jpg",
+      "sizes": "824x1784",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Ang cover: ang pamilya at ang umaapaw na basurahan nila"
+    },
+    {
+      "src": "screenshots/phone-choice.jpg",
+      "sizes": "824x1784",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Isang choice sa kuwento: ano ang gagawin sa usok sa kabilang bahay"
+    },
+    {
+      "src": "screenshots/phone-sorting.jpg",
+      "sizes": "824x1784",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Segregation: saan itatapon ang bawat basura"
+    },
+    {
+      "src": "screenshots/phone-kap.jpg",
+      "sizes": "824x1784",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Sa ikatlong kuwento, ang player mismo ang Kap"
+    },
+    {
+      "src": "screenshots/wide-cover.jpg",
+      "sizes": "1688x780",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Ang cover kapag nakahiga ang phone"
+    }
+  ]
+}

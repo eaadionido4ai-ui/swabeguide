@@ -1,0 +1,26 @@
+{
+  "name": "swabe-guide",
+  "version": "1.5.0",
+  "private": true,
+  "description": "SWABE Guide: Solid Waste Management Actions for a Better Environment",
+  "homepage": "https://eaadionido4ai-ui.github.io/swabeguide/",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/build.mjs --check",
+    "test": "node test/check.mjs && node --test test/*.test.mjs",
+    "lint": "eslint .",
+    "format": "prettier --write src stories tools test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "prettier": "3.10.3",
+    "three": "0.180.0"
+  }
+}

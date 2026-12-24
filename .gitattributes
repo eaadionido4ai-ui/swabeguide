@@ -1,0 +1,2 @@
+# the same line endings everywhere, so that a build on Windows gives the same files
+* text=auto eol=lf
