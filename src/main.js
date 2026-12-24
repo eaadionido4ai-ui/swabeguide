@@ -121,18 +121,50 @@ const paint = () => new Promise((r) => (testing ? setTimeout(r, 0) : requestAnim
     b.style.transitionDuration = ms + 'ms';
     b.style.transform = `scaleX(${p / 100})`;
   };
-// the loading screen spells out SWABE. It stays about five seconds the first time, two after that, and a tap ends it as soon as the game is ready
+// The opening screen spells out SWABE and stays until the player presses it. The letters drop in one by one, faster after the first time.
+// The button shows once they have all landed and the game is ready; a press before that does nothing.
 const born = performance.now(),
-  STAY = mem.opened ? 2200 : 5000;
-let tapped = null,
-  early = false;
+  LANDED = mem.opened ? 1400 : 2950;
 if (mem.opened) $('load').classList.add('muli');
-const tap = () => {
-  early = true;
-  tapped?.();
-};
-$('load').addEventListener('pointerdown', tap);
-addEventListener('keydown', tap, { once: true });
+const pressed = () =>
+  new Promise((done) => {
+    let waiting = true;
+    const go = (e) => {
+        if (e.button) return; // only the main mouse button
+        audio.start(); // on the click too: an iPhone may not start sound before it
+        if (!waiting) return;
+        waiting = false;
+        removeEventListener('keydown', key, true);
+        audio.sfx('pick');
+        done();
+      },
+      key = (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey || (e.key !== 'Enter' && e.key.length > 1)) return;
+        e.preventDefault();
+        go(e);
+      };
+    addEventListener('keydown', key, true);
+    $('load').addEventListener('pointerup', go); // a long press ends with this and has no click
+    $('load').addEventListener('click', go); // a screen reader presses with a click alone
+  });
+// It fades out. A second tap that was made while it was still up is not meant for the button of the cover that is now under the finger.
+// This goes by the time of the touch itself, because a slow phone can handle a touch long after it was made.
+function leave() {
+  const load = $('load');
+  let clear = Infinity;
+  const second = (e) => {
+    if (e.timeStamp > clear || load.contains(e.target)) return;
+    e.stopPropagation();
+    e.preventDefault();
+  };
+  addEventListener('click', second, true);
+  load.style.opacity = 0;
+  setTimeout(() => {
+    load.remove();
+    clear = performance.now() + 150;
+    setTimeout(() => removeEventListener('click', second, true), 5000);
+  }, 420);
+}
 magtali(document.body);
 async function boot() {
   Object.assign(ui.set, mem.set);
@@ -176,26 +208,21 @@ async function boot() {
     /* drawn on first use */
   }
   stage.render();
-  const left = STAY - (performance.now() - born);
-  if (!testing && !early && left > 80) {
+  if (!testing) {
+    await paint(); // a fresh frame first, or the bar would jump ahead by the time that the drawing took
+    const left = Math.max(150, LANDED - (performance.now() - born));
+    bar(100, left);
+    await new Promise((r) => setTimeout(r, left));
     $('load').classList.add('ok');
-    bar(100, left - 40);
-    await Promise.race([
-      new Promise((r) => setTimeout(r, left)),
-      new Promise((r) => {
-        tapped = r;
-      }),
-    ]);
+    await pressed();
   }
-  bar(100, 60);
   if (!mem.opened) {
     mem.opened = 1;
     keep();
   }
   await paint();
-  $('load').style.opacity = 0;
-  $('load').style.pointerEvents = 'none';
-  setTimeout(() => $('load')?.remove(), 420);
+  if (testing) $('load').remove();
+  else leave();
   ui.iris(true);
   if (testing) window.ready = 1;
   else requestAnimationFrame(frame);

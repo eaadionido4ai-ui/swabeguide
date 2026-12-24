@@ -1,5 +1,5 @@
 // A name spelled out: one tile for each letter, in the colors of the five kinds of waste, with its word beside it.
-// It is used on the loading screen, which build.mjs fills in, and in the tour. The letters come from the [ ] in credits.js.
+// It is used on the opening screen, which the build fills in, and in the tour. The letters come from the [ ] in credits.js.
 const KULAY = [
   ['#23883f', '#1d7a37'],
   ['#2470cc', '#1a57a8'],

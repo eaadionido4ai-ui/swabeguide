@@ -41,6 +41,8 @@ export function startPwa(onChange, onSaved) {
       const reg = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
       await navigator.serviceWorker.ready; // only after every file is on the device
       if ((await look()) && first) onSaved();
+      // Look for a newer version at every opening. The browser also does this by itself, but only once the page is idle, and a 3D game never is.
+      if (!first) reg.update().catch(() => {});
       if (opened) navigator.storage?.persist?.().catch(() => {}); // ask the device not to clear the copy when it runs out of space
       let last = Date.now();
       document.addEventListener('visibilitychange', () => {
