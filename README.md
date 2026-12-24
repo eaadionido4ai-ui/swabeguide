@@ -80,7 +80,7 @@ To try a build, serve the folder, for example with `npx serve`, and open the add
 
 **Code and Data Security Review:** Yoshilyn Fujitani, Graduate Student, Mariano Marcos State University; Jomar Lazaro, Mariano Marcos State University.
 
-**Content Review:** Anisah Romoros, Solid Waste Enforcers and Educators Team, Environmental Monitoring Officer (SWEET-EnMO).
+**Content Review:** Anisah Romoros, Solid Waste Enforcers and Educators Team, Environmental Monitoring Officer (SWEET-EnMO); Flordeliz Agra, Senior Science Research Specialist, UPRI.
 
 **Collaborators:** Edsel Paredes, MENRO, LGU Magallanes; Alona Yap, MENRO, LGU Indang; Leah Jean Andag, Acting MENRO, LGU General Emilio Aguinaldo.
 

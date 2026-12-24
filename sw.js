@@ -1,11 +1,11 @@
-/* SWABE Guide, the copy for playing without internet. Version a2429b3707c1.
+/* SWABE Guide, the copy for playing without internet. Version cc12ae7e5da7.
    Made by tools/build.mjs from src/sw.template.js: change that file, not sw.js.
    It keeps only the game's own files on the device. It keeps nothing about the player, and it sends nothing anywhere. */
-const VERSION = 'a2429b3707c1';
+const VERSION = 'cc12ae7e5da7';
 const PREFIX = 'swabeguide-';
 const CACHE = PREFIX + VERSION;
 const FILES = {
-  "./": "sha256-RkrLRhz7lpWsYWtoVIr8brRxGQ3slMYIcOIzo6HvHN0=",
+  "./": "sha256-DMdOBtm2geYhP+KHS5S7o8v5iMH1qDTATSw7+POyjVQ=",
   "./manifest.webmanifest": "sha256-mR6mOIwO7fAliWx2lLotZafSbnsk2Vnt+Ta7t4j6bj8=",
   "./icons/icon-192.png": "sha256-wQ5TSxD67ZhKkpT4bfBwV+mdYVsLS5lU7ZLtX9z/w1w=",
   "./icons/icon-512.png": "sha256-VX/TjyrobzL0qLO1xs9ew5f9yZjD0Qg9mtnjlfFC1GQ=",

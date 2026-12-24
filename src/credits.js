@@ -50,6 +50,7 @@ export const CHECKS = [
         name: 'Anisah Romoros',
         lines: ['Solid Waste Enforcers and Educators Team', 'Environmental Monitoring Officer (SWEET-EnMO)'],
       },
+      { name: 'Flordeliz Agra', lines: ['Senior Science Research Specialist, UPRI', ''] },
       { name: '', lines: ['', ''] },
     ],
   },
