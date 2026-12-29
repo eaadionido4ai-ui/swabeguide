@@ -32,7 +32,7 @@ const installTags = (home) => `<meta name="description" content="${attribute(ABO
 
 const licenses = (three) =>
   `
-<!-- SWABE Guide: Solid Waste Management Actions for a Better Environment. Subject for code and content validation. Conceptualized and developed with AI assistance by Edward Andrew A. Dionido, Science Research Specialist II, UPRI. Built on the HANDAventures engine. SWEET takes her name from the DENR's Solid Waste Enforcers and Educators Team, and is not an official DENR mascot.
+<!-- SWABE Guide: Solid Waste Management Actions for a Better Environment. Conceptualized and developed with AI assistance by Edward Andrew A. Dionido, Science Research Specialist II, UPRI. Built on the HANDAventures engine. SWEET takes her name from the DENR's Solid Waste Enforcers and Educators Team, and is not an official DENR mascot.
 
 three.js: ${three.trim()}
 

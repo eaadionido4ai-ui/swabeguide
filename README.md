@@ -14,8 +14,6 @@ An interactive story game in Taglish about ecological solid waste management at 
 
 It gets its own icon on the home screen, opens without the browser bar, and plays without internet after the first visit.
 
-> Subject for code and content validation.
-
 ## Install it on a phone
 
 Open the address above once with internet. In the game, **Settings** says **Ready na** when the whole game is saved on the device.
@@ -82,8 +80,8 @@ To try a build, serve the folder, for example with `npx serve`, and open the add
 
 **Content Review:** Anisah Romoros, Solid Waste Enforcers and Educators Team, Environmental Monitoring Officer (SWEET-EnMO); Flordeliz Agra, Senior Science Research Specialist, UPRI.
 
-**Collaborators:** Edsel Paredes, MENRO, LGU Magallanes; Alona Yap, MENRO, LGU Indang; Leah Jean Andag, Acting MENRO, LGU General Emilio Aguinaldo.
+**Collaborators:** Edsel Paredes, MENRO, LGU Magallanes, Cavite; Alona Yap, MENRO, LGU Indang, Cavite; Leah Jean Andag, Acting MENRO, LGU General Emilio Aguinaldo, Cavite; Antonete A. Digno, OIC MENRO, LGU Naic, Cavite.
 
-The people, school and barangay in the stories are made up. SWEET is named after the DENR's Solid Waste Enforcers and Educators Team, but she is not an official DENR mascot. The barangay story is based on "Idol Ko Si Kap", an IEC material of NSWMC and DENR-EMB, but the game itself is not official material. The sources of the advice are listed in the game, in Tungkol dito.
+**Disclaimer:** The people, school and barangay in the stories are made up. SWEET is named after the DENR's Solid Waste Enforcers and Educators Team, but she is not an official DENR mascot. The barangay story is based on "Idol Ko Si Kap", an IEC material of NSWMC and DENR-EMB, but the game itself is not official material. The sources of the advice are listed in the game, in Tungkol dito.
 
 The game uses [three.js](https://threejs.org) (MIT License) and the fonts Bowlby One and Playpen Sans (SIL Open Font License, in `fonts/`).

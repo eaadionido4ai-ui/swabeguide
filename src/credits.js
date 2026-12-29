@@ -11,7 +11,7 @@ export const GAME = {
   about:
     'Tatlong kuwento, isang segregation game, at gabay sa bawat uri ng basura. Puwedeng laruin kahit walang internet.',
 };
-export const VERSION = { n: 1.5, date: 'December 24, 2026' };
+export const VERSION = { n: 1.6, date: 'December 29, 2026' };
 // The credits are in English. A person without a name is not shown, so these lines can be filled in later.
 export const TEAM = [
   {
@@ -57,9 +57,10 @@ export const CHECKS = [
   {
     name: 'Collaborators',
     people: [
-      { name: 'Edsel Paredes', lines: ['MENRO', 'LGU Magallanes'] },
-      { name: 'Alona Yap', lines: ['MENRO', 'LGU Indang'] },
-      { name: 'Leah Jean Andag', lines: ['Acting MENRO', 'LGU General Emilio Aguinaldo'] },
+      { name: 'Edsel Paredes', lines: ['MENRO', 'LGU Magallanes, Cavite'] },
+      { name: 'Alona Yap', lines: ['MENRO', 'LGU Indang, Cavite'] },
+      { name: 'Leah Jean Andag', lines: ['Acting MENRO', 'LGU General Emilio Aguinaldo, Cavite'] },
+      { name: 'Antonete A. Digno', lines: ['OIC MENRO', 'LGU Naic, Cavite'] },
       { name: '', lines: ['', ''] },
       { name: '', lines: ['', ''] },
     ],

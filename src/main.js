@@ -1042,7 +1042,7 @@ const credits = () =>
     .map(person)
     .join(
       '',
-    )}</ul><p class="note o"><b>Subject for code and content validation.</b> The people, school and barangay in the stories are made up. SWEET is named after the DENR’s Solid Waste Enforcers and Educators Team, but she is not an official DENR mascot. The barangay story is based on “Idol Ko Si Kap,” an IEC material of NSWMC and DENR-EMB, but the game itself is not official material.</p><h3>Checks and reviews</h3><p class="ver">Version ${VERSION.n}, ${VERSION.date}</p>${CHECKS.map(group).join('')}<h3>Also used</h3><p>three.js for the 3D pictures, and the Bowlby One and Playpen Sans typefaces. All three are free to share.</p></div>`;
+    )}</ul><p class="note o"><b>Disclaimer:</b> The people, school and barangay in the stories are made up. SWEET is named after the DENR’s Solid Waste Enforcers and Educators Team, but she is not an official DENR mascot. The barangay story is based on “Idol Ko Si Kap,” an IEC material of NSWMC and DENR-EMB, but the game itself is not official material.</p><h3>Checks and reviews</h3><p class="ver">Version ${VERSION.n}, ${VERSION.date}</p>${CHECKS.map(group).join('')}<h3>Also used</h3><p>three.js for the 3D pictures, and the Bowlby One and Playpen Sans typefaces. All three are free to share.</p></div>`;
 function about() {
   const p = (t) => `<p>${t}</p>`,
     h = (t) => `<h3>${t}</h3>`;
