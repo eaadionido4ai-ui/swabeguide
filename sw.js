@@ -1,18 +1,20 @@
-/* SWABE Guide, the copy for playing without internet. Version f9c99f508613.
+/* SWABE Guide, the copy for playing without internet. Version 68a8e9af6ece.
    Made by tools/build.mjs from src/sw.template.js: change that file, not sw.js.
    It keeps only the game's own files on the device. It keeps nothing about the player, and it sends nothing anywhere. */
-const VERSION = 'f9c99f508613';
+const VERSION = '68a8e9af6ece';
 const PREFIX = 'swabeguide-';
 const CACHE = PREFIX + VERSION;
 const FILES = {
-  "./": "sha256-lSsdb7mJnCqBfra4BzuPDSOJHGftjvLig7eV1eSXoc4=",
+  "./": "sha256-YvE4OGmoO7jQCqhz84KsyLfApLy7cRPzVPJ84lo8xGc=",
   "./manifest.webmanifest": "sha256-mR6mOIwO7fAliWx2lLotZafSbnsk2Vnt+Ta7t4j6bj8=",
   "./icons/icon-192.png": "sha256-wQ5TSxD67ZhKkpT4bfBwV+mdYVsLS5lU7ZLtX9z/w1w=",
   "./icons/icon-512.png": "sha256-VX/TjyrobzL0qLO1xs9ew5f9yZjD0Qg9mtnjlfFC1GQ=",
   "./icons/maskable-192.png": "sha256-wsJFeUf/lfZdd0+CZv958X/oskOHeOb7Hak1rHFImjY=",
   "./icons/maskable-512.png": "sha256-X5vo0SoEA9twc40HBxlsTRUvcdzuuL5NLhTk9clKR9o=",
   "./icons/apple-touch-icon.png": "sha256-R65bKNo2MsfBEq/PenMmDKYthqF1xkzpAG3B2enLfCw=",
-  "./icons/favicon-32.png": "sha256-+cJoGlPp2CIycvVz6BwBkvXQXkTYb518X6emxnO7KJg="
+  "./icons/favicon-32.png": "sha256-+cJoGlPp2CIycvVz6BwBkvXQXkTYb518X6emxnO7KJg=",
+  "./music/tugtog-basura.mp3": "sha256-UW+QqTCVDGlpLRnzxXc1ki3qfly3aKh7+T8YbQL8N1I=",
+  "./music/tara-sweetizens.mp3": "sha256-hFF4wWPtqeLbRDF+kzh/mPZKGI8aBmOtJzjr6QgQ1F8="
 }; // every file of this version, with its fingerprint
 
 /* A file is kept only when it is exactly the one that this version was built with. For some minutes after an update,
@@ -24,12 +26,26 @@ async function get(file, integrity) {
   return new Response(answer.body, { headers: { 'content-type': answer.headers.get('content-type') ?? '' } });
 }
 
+/* A file that did not change since the version before, such as a song, is taken from that copy,
+   so that an update downloads only what is new. */
+async function kept(file, integrity) {
+  for (const name of await caches.keys()) {
+    if (!name.startsWith(PREFIX) || name === CACHE) continue;
+    const old = await (await caches.open(name)).match(file);
+    if (!old) continue;
+    const print = new Uint8Array(await crypto.subtle.digest('SHA-256', await old.clone().arrayBuffer()));
+    if (`sha256-${btoa(String.fromCharCode(...print))}` === integrity) return old;
+  }
+  return null;
+}
+
 // On a slow connection this can stop halfway. What is already saved stays, and the next visit gets only the rest.
 async function save() {
   const cache = await caches.open(CACHE);
   await Promise.all(
     Object.entries(FILES).map(async ([file, integrity]) => {
-      if (!(await cache.match(file))) await cache.put(file, await get(file, integrity));
+      if (await cache.match(file)) return;
+      await cache.put(file, (await kept(file, integrity).catch(() => null)) ?? (await get(file, integrity)));
     }),
   );
 }

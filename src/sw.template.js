@@ -15,12 +15,26 @@ async function get(file, integrity) {
   return new Response(answer.body, { headers: { 'content-type': answer.headers.get('content-type') ?? '' } });
 }
 
+/* A file that did not change since the version before, such as a song, is taken from that copy,
+   so that an update downloads only what is new. */
+async function kept(file, integrity) {
+  for (const name of await caches.keys()) {
+    if (!name.startsWith(PREFIX) || name === CACHE) continue;
+    const old = await (await caches.open(name)).match(file);
+    if (!old) continue;
+    const print = new Uint8Array(await crypto.subtle.digest('SHA-256', await old.clone().arrayBuffer()));
+    if (`sha256-${btoa(String.fromCharCode(...print))}` === integrity) return old;
+  }
+  return null;
+}
+
 // On a slow connection this can stop halfway. What is already saved stays, and the next visit gets only the rest.
 async function save() {
   const cache = await caches.open(CACHE);
   await Promise.all(
     Object.entries(FILES).map(async ([file, integrity]) => {
-      if (!(await cache.match(file))) await cache.put(file, await get(file, integrity));
+      if (await cache.match(file)) return;
+      await cache.put(file, (await kept(file, integrity).catch(() => null)) ?? (await get(file, integrity)));
     }),
   );
 }

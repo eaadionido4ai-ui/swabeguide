@@ -167,7 +167,7 @@ const REDO =
   '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h8a4.500 4.500 0 0 1 0 9H8M4 8l4-4M4 8l4 4"/></svg>';
 export class UI {
   constructor() {
-    this.set = { snd: true, pace: 'auto', big: false, tts: false };
+    this.set = { snd: true, song: 'basura', pace: 'auto', big: false, tts: false };
     this.pend = null;
     this.k = this.kT = 0;
     this.kr = null;

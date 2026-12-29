@@ -12,7 +12,8 @@ export function parseSave(text) {
     s = {};
   }
   const set = recordOr(s.set),
-    pace = ['auto', 'slow', 'tap'].includes(set.pace) ? set.pace : undefined;
+    pace = ['auto', 'slow', 'tap'].includes(set.pace) ? set.pace : undefined,
+    song = ['basura', 'tara', 'none'].includes(set.song) ? set.song : undefined;
   return {
     name: typeof s.name === 'string' ? s.name.slice(0, 14) : '',
     hero: s.hero === 'kuya' ? 'kuya' : 'ate',
@@ -26,6 +27,7 @@ export function parseSave(text) {
         big: typeof set.big === 'boolean' ? set.big : undefined,
         tts: typeof set.tts === 'boolean' ? set.tts : undefined,
         pace,
+        song,
       }).filter(([, v]) => v !== undefined),
     ),
     laro: Object.fromEntries(

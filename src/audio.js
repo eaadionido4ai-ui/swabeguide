@@ -1,4 +1,5 @@
-// All sound is made here: plucked strings, weather, small noises and wordless voices.
+// All sound but the two songs is made here: plucked strings, weather, small noises and wordless voices.
+import { Music } from './music.js';
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 // pitch, vowel colour, loudness, and whether the voice comes through a speaker or a door
 const VOICES = {
@@ -21,8 +22,13 @@ const VOICES = {
   gusting: [118, 0.85, 1.12],
   tess: [252, 1.08, 1],
 };
+// how loud a song is: on its own, and behind the voices of a story
+const SONG = { full: 0.26, low: 0.115 };
 export class Audio {
   constructor() {
+    this.songs = new Music();
+    this.low = () => false; // main.js says when a song has to stay behind the voices
+    this.trying = false; // the player is trying the songs in Settings
     this.on = true;
     this.ctx = null;
     this.mood = 'play';
@@ -52,6 +58,7 @@ export class Audio {
         return g;
       };
       this.music = bus(0.3);
+      this.songB = bus(1);
       this.sfxB = bus(0.75);
       this.voiceB = bus(0.36);
       this.ambB = bus(0.5);
@@ -297,9 +304,13 @@ export class Audio {
     }
   }
   sched() {
-    // a small serenade: one bar at a time
+    // the strings play a small serenade, one bar at a time: in serious scenes, or when no song could be had
     if (!this.ctx || this.ctx.state !== 'running') return;
-    const c = this.ctx;
+    const c = this.ctx,
+      light = this.trying || this.mood === 'play' || this.mood === 'warm',
+      strings =
+        this.on &&
+        this.songs.tick(c, this.songB, light, SONG[this.low() && !this.trying ? 'low' : 'full']) === 'strings';
     if (this.next < c.currentTime - 1) this.next = c.currentTime + 0.1;
     while (this.next < c.currentTime + 0.5) {
       const m = this.mood,
@@ -312,7 +323,7 @@ export class Audio {
           [38, 54, 57, 62, 66],
         ][B % 4],
         t = this.next;
-      let bt = 0.36;
+      const bt = { tense: 0.3, storm: 0.46, soft: 0.56, warm: 0.34 }[m] ?? 0.36;
       const mel = {
         play: [
           [67, 0, 71, 72, 74, 0],
@@ -335,33 +346,31 @@ export class Audio {
           [81, 0, 78, 74, 0, 0],
         ],
       }[m];
-      if (m === 'tense') {
-        bt = 0.3;
-        const r = [40, 40, 38, 43][B % 4];
-        [0, 3, 0, 3, 0, 5].forEach((i, k) =>
-          this.note(hz(r + 12 + [0, 0, 7, 10, 12, 15][k]), t + k * bt, k ? 0.13 : 0.26, (k - 2.5) * 0.14),
-        );
-        if (B % 2) this.note(hz([71, 70, 67, 66][(B >> 1) % 4]), t + 2 * bt, 0.17, 0.3);
-      } else if (m === 'storm') {
-        bt = 0.46;
-        const r = [40, 36, 38, 35][B % 4];
-        this.note(hz(r), t, 0.34, 0);
-        this.note(hz(r + 12), t + bt * 1.5, 0.16, -0.2);
-        this.note(hz(r + 7), t + bt * 3, 0.16, 0.2);
-        if (B % 2 === 0) this.note(hz([64, 63, 59, 60][(B >> 1) % 4]), t + bt * 4, 0.12, 0.35);
-      } else if (m === 'soft') {
-        bt = 0.56;
-        [0, 2, 3, 4].forEach((i, k) => this.note(hz(G[i]), t + k * bt, 0.17, (k - 2) * 0.12));
-        if (B % 2 === 0) this.note(hz([74, 71, 72, 69][(B >> 1) % 4]), t + 4 * bt, 0.17, 0.2);
-      } else if (m !== 'hush') {
-        if (m === 'warm') bt = 0.34;
-        [0, 2, 3, 4, 3, 2].forEach((i, k) => this.note(hz(G[i]), t + k * bt, k ? 0.22 : 0.4, (k - 2.5) * 0.12));
-        (mel?.[B % 8] ?? []).forEach((n, k) => {
-          if (n) {
-            this.note(hz(n), t + k * bt + 0.012, m === 'warm' ? 0.4 : 0.3, 0.15);
-            if (m === 'warm' && k % 2 === 0) this.bell(hz(n + 12), t + k * bt, 0.03, 1.2, this.music);
-          }
-        });
+      if (strings) {
+        if (m === 'tense') {
+          const r = [40, 40, 38, 43][B % 4];
+          [0, 3, 0, 3, 0, 5].forEach((i, k) =>
+            this.note(hz(r + 12 + [0, 0, 7, 10, 12, 15][k]), t + k * bt, k ? 0.13 : 0.26, (k - 2.5) * 0.14),
+          );
+          if (B % 2) this.note(hz([71, 70, 67, 66][(B >> 1) % 4]), t + 2 * bt, 0.17, 0.3);
+        } else if (m === 'storm') {
+          const r = [40, 36, 38, 35][B % 4];
+          this.note(hz(r), t, 0.34, 0);
+          this.note(hz(r + 12), t + bt * 1.5, 0.16, -0.2);
+          this.note(hz(r + 7), t + bt * 3, 0.16, 0.2);
+          if (B % 2 === 0) this.note(hz([64, 63, 59, 60][(B >> 1) % 4]), t + bt * 4, 0.12, 0.35);
+        } else if (m === 'soft') {
+          [0, 2, 3, 4].forEach((i, k) => this.note(hz(G[i]), t + k * bt, 0.17, (k - 2) * 0.12));
+          if (B % 2 === 0) this.note(hz([74, 71, 72, 69][(B >> 1) % 4]), t + 4 * bt, 0.17, 0.2);
+        } else if (m !== 'hush') {
+          [0, 2, 3, 4, 3, 2].forEach((i, k) => this.note(hz(G[i]), t + k * bt, k ? 0.22 : 0.4, (k - 2.5) * 0.12));
+          (mel?.[B % 8] ?? []).forEach((n, k) => {
+            if (n) {
+              this.note(hz(n), t + k * bt + 0.012, m === 'warm' ? 0.4 : 0.3, 0.15);
+              if (m === 'warm' && k % 2 === 0) this.bell(hz(n + 12), t + k * bt, 0.03, 1.2, this.music);
+            }
+          });
+        }
       }
       this.gusts();
       this.pops();

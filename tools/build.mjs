@@ -6,6 +6,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { ABOUT, page } from './page.mjs';
 import { GAME } from '../src/credits.js';
+import { SONGS } from '../src/music.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const { homepage } = JSON.parse(await readFile(`${root}package.json`, 'utf8'));
@@ -63,6 +64,7 @@ const OFFLINE = [
   './icons/maskable-512.png',
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png',
+  ...Object.values(SONGS).map((song) => `./${song.file}`),
 ];
 
 /* The version is a fingerprint of the offline files. When any of them changes, so does sw.js, and that is what tells

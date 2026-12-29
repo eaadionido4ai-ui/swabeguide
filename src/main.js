@@ -214,6 +214,7 @@ async function boot() {
     bar(100, left);
     await new Promise((r) => setTimeout(r, left));
     $('load').classList.add('ok');
+    if (ui.set.snd) audio.songs.early();
     await pressed();
   }
   if (!mem.opened) {
@@ -377,6 +378,16 @@ const pace = () =>
   ]
     .map(
       ([v, n]) => `<button type="button" data-a="pace" data-v="${v}" aria-pressed="${ui.set.pace === v}">${n}</button>`,
+    )
+    .join('');
+const songs = () =>
+  [
+    ['basura', 'Tugtog Basura'],
+    ['tara', 'Tara, SWEETizens!'],
+    ['none', 'Wala'],
+  ]
+    .map(
+      ([v, n]) => `<button type="button" data-a="song" data-v="${v}" aria-pressed="${ui.set.song === v}">${n}</button>`,
     )
     .join('');
 
@@ -1042,7 +1053,7 @@ const credits = () =>
     .map(person)
     .join(
       '',
-    )}</ul><p class="note o"><b>Disclaimer:</b> The people, school and barangay in the stories are made up. SWEET is named after the DENR’s Solid Waste Enforcers and Educators Team, but she is not an official DENR mascot. The barangay story is based on “Idol Ko Si Kap,” an IEC material of NSWMC and DENR-EMB, but the game itself is not official material.</p><h3>Checks and reviews</h3><p class="ver">Version ${VERSION.n}, ${VERSION.date}</p>${CHECKS.map(group).join('')}<h3>Also used</h3><p>three.js for the 3D pictures, and the Bowlby One and Playpen Sans typefaces. All three are free to share.</p></div>`;
+    )}</ul><p class="note o"><b>Disclaimer:</b> The people, school and barangay in the stories are made up. SWEET is named after the DENR’s Solid Waste Enforcers and Educators Team, but she is not an official DENR mascot. The barangay story is based on “Idol Ko Si Kap,” an IEC material of NSWMC and DENR-EMB, but the game itself is not official material.</p><h3>Checks and reviews</h3><p class="ver">Version ${VERSION.n}, ${VERSION.date}</p>${CHECKS.map(group).join('')}<h3>Also used</h3><p>three.js for the 3D pictures, and the Bowlby One and Playpen Sans typefaces. All three are free to share.</p><p>The background music, “Tugtog Basura” and “Tara, SWEETizens!,” was made for this game with AI assistance. It uses free recordings of instruments from VCSL, VSCO 2 Community Edition and GeneralUser GS.</p></div>`;
 function about() {
   const p = (t) => `<p>${t}</p>`,
     h = (t) => `<h3>${t}</h3>`;
@@ -1060,7 +1071,7 @@ function settings() {
       `<div class="opt" style="display:grid;justify-content:stretch;align-items:stretch;gap:8px;padding:12px 0"><span>${n}</span><div class="seg">${seg}</div></div>`;
   ui.sheet(
     go ? 'Naka-pause' : 'Settings',
-    `<div>${SW('snd', 'Sound', 'Mga boses, music at sound effects', s.snd)}${voice ? SW('tts', 'Basahin nang malakas ang mga linya', 'Gamit ang boses ng device na ito', s.tts) : '<p class="opt nov">Wala pang boses na Filipino ang device na ito, kaya hindi nito mababasa nang malakas ang mga linya. Puwedeng maghanap ang isang adult sa settings ng device.</p>'}${SW('big', 'Mas malaking text', 'Sa mga dialogue at choices', s.big)}${line('Bilis ng mga linya', pace())}${go ? '' : `<div id="pwa">${pwaRows()}</div>`}</div>${go ? `<button class="btn y big" data-close>Ituloy ang laro</button><div class="two">${gaming ? `<button class="btn" data-a="laro" data-m="${gaming.id}">Umpisahan ulit</button>` : watching ? '<button class="btn" data-a="wback">Bumalik sa kuwento ko</button>' : '<button class="btn" data-a="back1">Ulitin ang huling scene</button>'}<button class="btn" data-a="shelf">Bumalik sa simula</button></div>` : ''}`,
+    `<div>${SW('snd', 'Sound', 'Mga boses, music at sound effects', s.snd)}${line('Background music', songs())}${voice ? SW('tts', 'Basahin nang malakas ang mga linya', 'Gamit ang boses ng device na ito', s.tts) : '<p class="opt nov">Wala pang boses na Filipino ang device na ito, kaya hindi nito mababasa nang malakas ang mga linya. Puwedeng maghanap ang isang adult sa settings ng device.</p>'}${SW('big', 'Mas malaking text', 'Sa mga dialogue at choices', s.big)}${line('Bilis ng mga linya', pace())}${go ? '' : `<div id="pwa">${pwaRows()}</div>`}</div>${go ? `<button class="btn y big" data-close>Ituloy ang laro</button><div class="two">${gaming ? `<button class="btn" data-a="laro" data-m="${gaming.id}">Umpisahan ulit</button>` : watching ? '<button class="btn" data-a="wback">Bumalik sa kuwento ko</button>' : '<button class="btn" data-a="back1">Ulitin ang huling scene</button>'}<button class="btn" data-a="shelf">Bumalik sa simula</button></div>` : ''}`,
   );
 }
 // only in the installable version: the two rows at the end of Settings, and a word on the cover once the first copy is saved
@@ -1080,10 +1091,16 @@ function act(a, b) {
     audio.sfx('pop');
     return;
   }
-  if (a === 'pace') {
-    ui.set.pace = b.dataset.v;
+  if (a === 'pace' || a === 'song') {
+    ui.set[a] = b.dataset.v;
     for (const x of b.parentNode.children) x.setAttribute('aria-pressed', x === b);
     sets();
+    if (a === 'song') {
+      // it is heard at once, also when the story is paused or in the middle of a serious scene
+      audio.trying = true;
+      audio.start();
+      audio.pause(false);
+    }
     return;
   }
   if (a === 'age') {
@@ -1287,6 +1304,7 @@ const sets = () => {
 function apply() {
   document.documentElement.classList.toggle('lg', !!ui.set.big);
   audio.set(ui.set.snd);
+  audio.songs.choose(ui.set.song);
 }
 
 // ---- reading aloud with the device's own voice, when it has a Filipino one
@@ -1360,8 +1378,10 @@ function bind() {
   ui.onRedo = redo;
   ui.onSheetAct = act;
   ui.onSheet = (on) => {
+    if (!on) audio.trying = false;
     if (playing) audio.pause(on && ui.set.snd);
   };
+  audio.low = () => tour.on || (!!playing && !gaming); // people are talking, so the song stays behind them
   $('bMenu').onclick = settings;
   $('bBook').onclick = () => {
     audio.sfx('page');

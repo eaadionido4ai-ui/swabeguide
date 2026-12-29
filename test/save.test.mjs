@@ -15,7 +15,7 @@ test('damaged parts are dropped and the rest is kept', () => {
     ends: { bahay: ['hero'], paaralan: 7 },
     runs: null,
     last: 3,
-    set: { snd: 'oo', pace: 'slow' },
+    set: { snd: 'oo', pace: 'slow', song: 'iba' },
     laro: { madali: { best: 9, of: 10, dahon: 2 }, hawak: { best: 'x', dahon: 9 } },
     at: -3,
   };
@@ -34,7 +34,7 @@ test('a good save comes back unchanged', () => {
     name: 'Ana',
     hero: 'kuya',
     age: '7-9',
-    set: { snd: false, big: true, tts: true, pace: 'tap' },
+    set: { snd: false, big: true, tts: true, pace: 'tap', song: 'tara' },
     at: 2,
     toured: 1,
     opened: 1,
